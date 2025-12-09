@@ -21,7 +21,7 @@ class AVLTree:
         return self.height(node.left) - self.height(node.right)
 
     def balance_factor_of(self, key):
-        """Balance factor of the node holding key, or None if key is absent."""
+        """Return the balance factor of a key, or None if absent."""
         node = self.find(key)
         return self.balance_factor(node) if node else None
 
@@ -52,17 +52,17 @@ class AVLTree:
 
     def _rebalance(self, node):
         self._update_height(node)
-        bf = self.balance_factor(node)
+        balance = self.balance_factor(node)
 
-        if bf > 1:  # left heavy
-            if self.balance_factor(node.left) < 0:  # Left-Right case
+        if balance > 1:
+            if self.balance_factor(node.left) < 0:
                 node.left = self._rotate_left(node.left)
-            return self._rotate_right(node)  # Left-Left case
+            return self._rotate_right(node)
 
-        if bf < -1:  # right heavy
-            if self.balance_factor(node.right) > 0:  # Right-Left case
+        if balance < -1:
+            if self.balance_factor(node.right) > 0:
                 node.right = self._rotate_right(node.right)
-            return self._rotate_left(node)  # Right-Right case
+            return self._rotate_left(node)
 
         return node
 
@@ -142,8 +142,8 @@ class AVLTree:
 if __name__ == "__main__":
     tree = AVLTree()
     keys = [10, 20, 30, 40, 50, 25]
-    for k in keys:
-        tree.insert(k)
+    for key in keys:
+        tree.insert(key)
 
     print(f"After inserting {keys}:")
     print("  In-order :", tree.inorder())
@@ -151,12 +151,12 @@ if __name__ == "__main__":
     tree.show()
 
     print("\nBalance factors:")
-    for k in [30, 20, 40, 10]:
-        print(f"  Node {k}: {tree.balance_factor_of(k)}")
+    for key in [30, 20, 40, 10]:
+        print(f"  Node {key}: {tree.balance_factor_of(key)}")
     print("  Node 99:", tree.balance_factor_of(99))
 
-    for k in [40, 50]:
-        tree.delete(k)
+    for key in [40, 50]:
+        tree.delete(key)
     print("\nAfter deleting 40 and 50:")
     print("  In-order :", tree.inorder())
     print("  Pre-order:", tree.preorder())
