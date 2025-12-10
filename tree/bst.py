@@ -29,25 +29,23 @@ class BST:
                 return True
             node = node.left if key < node.key else node.right
         return False
-        
+
     def delete(self, key):
         """Delete key from the BST if present."""
         self.root = self._delete(self.root, key)
 
     def _delete(self, node, key):
         if node is None:
-            return None  # key not found
+            return None
         if key < node.key:
             node.left = self._delete(node.left, key)
         elif key > node.key:
             node.right = self._delete(node.right, key)
         else:
-            # Case 1 & 2: zero or one child
             if node.left is None:
                 return node.right
             if node.right is None:
                 return node.left
-            # Case 3: two children -> replace with in-order successor
             successor = self._min_node(node.right)
             node.key = successor.key
             node.right = self._delete(node.right, successor.key)
@@ -59,9 +57,8 @@ class BST:
             node = node.left
         return node
 
-    # ---------- Traversals ----------
     def inorder(self):
-        """Left -> Root -> Right (gives sorted order)."""
+        """Left -> root -> right (gives sorted order)."""
         result = []
         self._inorder(self.root, result)
         return result
@@ -73,7 +70,7 @@ class BST:
             self._inorder(node.right, result)
 
     def preorder(self):
-        """Root -> Left -> Right."""
+        """Root -> left -> right."""
         result = []
         self._preorder(self.root, result)
         return result
@@ -85,7 +82,7 @@ class BST:
             self._preorder(node.right, result)
 
     def postorder(self):
-        """Left -> Right -> Root."""
+        """Left -> right -> root."""
         result = []
         self._postorder(self.root, result)
         return result
@@ -105,23 +102,22 @@ def print_traversals(tree):
 
 if __name__ == "__main__":
     tree = BST()
-    for k in [50, 30, 70, 20, 40, 60, 80]:
-        tree.insert(k)
+    for key in [50, 30, 70, 20, 40, 60, 80]:
+        tree.insert(key)
 
     print("After inserting 50, 30, 70, 20, 40, 60, 80:")
     print_traversals(tree)
-
     print("\nSearch 40:", tree.search(40))
     print("Search 99:", tree.search(99))
 
-    tree.delete(20)  # leaf node
-    print("\nAfter deleting 20 (leaf):")
+    tree.delete(20)
+    print("\nAfter deleting 20:")
     print_traversals(tree)
 
-    tree.delete(30)  # node with one child
-    print("\nAfter deleting 30 (one child):")
+    tree.delete(30)
+    print("\nAfter deleting 30:")
     print_traversals(tree)
 
-    tree.delete(50)  # root with two children
-    print("\nAfter deleting 50 (root, two children):")
+    tree.delete(50)
+    print("\nAfter deleting 50:")
     print_traversals(tree)
