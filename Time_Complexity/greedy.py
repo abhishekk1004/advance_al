@@ -50,6 +50,5 @@ def greedy_tsp(start=0):
 
     return tour
 
-# Run
 tour = greedy_tsp()
 print("Tour:", tour)
