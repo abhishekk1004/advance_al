@@ -39,7 +39,7 @@ def greedy_tsp(start=0):
                    
                     min_dist = d
 
-                    next_city = i # i=1, i=2
+                    next_city = i 
                     print(f"minimum_distance: {min_dist}")
 
         tour.append(next_city)
