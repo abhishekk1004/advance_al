@@ -32,7 +32,6 @@ def greedy_tsp(start=0):
                 # print("cities[current]:"+ str(cities[current]) + "citites[i]:"+str(cities[i]))
                 # A---->B(A,B)---->C(B,C)----->E(C-E)--->D(E,D)
                 d = distance(cities[current], cities[i]) # d value is calculated from two cities
-                # print("distance(d):"+ str(d)) i=0=>A, i=1=>B, i=2=>C, i=3=>D, i=4=>E
                 # Compare(C,D) and compare(C,E)
                 
                 if d < min_dist: # min_dist = infinit
