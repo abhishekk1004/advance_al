@@ -50,4 +50,4 @@ if __name__ == "__main__":
         "C": [("B", 2), ("D", 5)],
         "D": [],
     }
-    print(dijkstra(graph, "A", "D")) 
+    print(dijkstra(graph, "A", "D"))
