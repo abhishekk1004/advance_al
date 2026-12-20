@@ -10,18 +10,30 @@ Bachelor-level study notes with concepts, worked examples, Python implementation
 5. Hill climbing, simulated annealing, GRASP, exhaustive search
 6. Knapsack: 0/1, fractional, greedy, dynamic programming
 7. Recursive definitions and trees: BST, AVL, Red-Black, B-tree, B+ tree
-8. Practice, benchmarking, and real-world case studies
+8. Backtracking, state-space trees, and state capture
+9. Multiprocessing, CPU-bound tasks, and process synchronization
+10. Practice, benchmarking, and real-world case studies
 
 ## Repository map
-- `01-complexity/` complexity analysis and Python demonstrations
-- `02-p-np/` computational complexity classes and reductions
-- `03-search/` BFS, DFS, Greedy Best-First, A*
-- `04-heuristics/` local search, simulated annealing, GRASP, exhaustive search
-- `05-knapsack/` brute force, fractional greedy, 0/1 dynamic programming
-- `06-recursion-and-trees/` recursion, BST, AVL, Red-Black, B-tree, B+ tree
-- `07-visualization/` Mermaid diagrams and animation ideas
-- `08-practice/` exercises and answer guidance
-- `09-applications/` practical scenarios
+- `complexity/` Big-O, Big-Omega, Big-Theta, and complexity examples
+- `p-np/` P, NP, NP-complete, NP-hard, and polynomial-time reductions
+- `search/` BFS, DFS, Greedy Best-First, A*, and heuristic functions
+- `algorithm/dijkstra.py` Dijkstra's shortest-path algorithm
+- `spanning/` Kruskal's and Prim's minimum spanning-tree algorithms
+- `heuristics/` local search, simulated annealing, GRASP, and exhaustive search
+- `knapsack/` brute force, fractional greedy, and 0/1 dynamic programming
+- `recursion-and-trees/` recursion and BST/AVL/tree comparisons
+- `tree/` standalone BST and AVL implementations
+- `backtracking/` backtracking, state-space trees, `k^n` vs `n^k`, and state capture
+- `multiprocessing/` CPU-bound and I/O-bound tasks, image/data processing, and synchronization
+- `Time_Complexity/` introductory greedy and hill-climbing TSP examples
+- `visualization/` Mermaid diagrams and animation notes
+- `practice/` exercises and evaluation guidance
+- `applications/` real-world applications
+
+## Additional example files
+- `greedy.py` and `hill_climb.py` at the repository root contain smaller TSP demonstrations.
+- `requirements.txt` documents that the core examples require only Python's standard library.
 
 ## Running code
 Use Python 3.10+ (most examples use only the standard library):
