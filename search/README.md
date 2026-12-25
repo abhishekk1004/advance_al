@@ -24,3 +24,13 @@ flowchart LR
   Start2["Search"] -->|"uses estimate h(n)"| Greedy
   Start2 --> AStar["A*: f=g+h"]
 ```
+
+## Searching for keys in data structures
+
+For finding a key in a stored collection, use:
+
+- **Linear search:** works on unsorted arrays and linked lists in `O(n)`.
+- **Binary search:** requires sorted random-access data and uses `O(log n)`.
+- **Hashing:** averages `O(1)` lookup with a hash table, but can degrade to `O(n)` under collisions or a poor hash function.
+
+See [key-searching.md](key-searching.md) for the definitions, iterative and recursive binary-search implementations, hash functions, open addressing, separate chaining, and collision analysis.
