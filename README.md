@@ -18,6 +18,7 @@ Bachelor-level study notes with concepts, worked examples, Python implementation
 - `complexity/` Big-O, Big-Omega, Big-Theta, and complexity examples
 - `p-np/` P, NP, NP-complete, NP-hard, and polynomial-time reductions
 - `search/` BFS, DFS, Greedy Best-First, A*, and heuristic functions
+- `search/key-searching.md` linear search, binary search, hashing, and collision resolution
 - `algorithm/dijkstra.py` Dijkstra's shortest-path algorithm
 - `spanning/` Kruskal's and Prim's minimum spanning-tree algorithms
 - `heuristics/` local search, simulated annealing, GRASP, and exhaustive search
