@@ -29,7 +29,6 @@ def greedy_tsp(start=0):
         for i in range(n):
             if not visited[i]:
                 #visted:[True, True, True, False, False]
-                # print("cities[current]:"+ str(cities[current]) + "citites[i]:"+str(cities[i]))
                 # A---->B(A,B)---->C(B,C)----->E(C-E)--->D(E,D)
                 d = distance(cities[current], cities[i]) # d value is calculated from two cities
                 # Compare(C,D) and compare(C,E)
